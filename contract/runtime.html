@@ -1,0 +1,832 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The contract and the client path for running a finished chibi.">
+      
+      
+      
+      
+        <link rel="prev" href="messages.html">
+      
+      
+        <link rel="next" href="tools.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Runtime - Chibi SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#runtime-behaviour" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Chibi SDK" class="md-header__button md-logo" aria-label="Chibi SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Chibi SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Runtime
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Chibi SDK" class="md-nav__button md-logo" aria-label="Chibi SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Chibi SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contract
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contract
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="messages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="runtime.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#home-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Home on disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-list-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install, list, remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-turn-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The turn recipe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-a-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a turn
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tools.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="harness.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adopt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#home-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Home on disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-list-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install, list, remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-turn-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The turn recipe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-a-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a turn
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="runtime-behaviour">Runtime behaviour<a class="headerlink" href="#runtime-behaviour" title="Permanent link">&para;</a></h1>
+<h2 id="home-on-disk">Home on disk<a class="headerlink" href="#home-on-disk" title="Permanent link">&para;</a></h2>
+<p><code>RuntimeConfig.home</code> is a directory the Runtime owns.</p>
+<div class="highlight"><pre><span></span><code>&lt;home&gt;/chibis/&lt;id&gt;/bundle.zip
+&lt;home&gt;/chibis/&lt;id&gt;/bundle.sha256
+&lt;home&gt;/chibis/&lt;id&gt;/install.json
+&lt;home&gt;/chibis/&lt;id&gt;/showcase.json
+&lt;home&gt;/chibis/&lt;id&gt;/portrait.png
+&lt;home&gt;/chibis/&lt;id&gt;/scene.png
+&lt;home&gt;/chibis/&lt;id&gt;/tools/&lt;entry&gt;
+&lt;home&gt;/talk/&lt;session&gt;/.cursor/mcp.json
+&lt;home&gt;/talk/&lt;session&gt;/.cursor/cli.json
+&lt;home&gt;/desk/&lt;session&gt;/.cursor/mcp.json
+&lt;home&gt;/desk/&lt;session&gt;/.cursor/cli.json
+&lt;home&gt;/run/tool-runner.mjs
+</code></pre></div>
+<p>The talk <code>.cursor</code> files exist only when the session has a tool that is on. The desk is created for a work turn that has a tool on, and removed when the session closes. It sits beside the talk directory so a talk turn cannot see the founder's folder through it. <code>tools/&lt;entry&gt;</code> is one file per pair of <code>payload.tool_modules()</code>.</p>
+<ul>
+<li><code>RuntimeConfig::default_home()</code>: env <code>CHIBI_RUNTIME_HOME</code> when set, else <code>&lt;user home&gt;/.local/share/cursor-chibis/runtime</code> (user home from <code>USERPROFILE</code>, then <code>HOME</code>).</li>
+<li>Stage uses its own home so a chibi under test never replaces a production install: <code>$CHIBI_STAGE_HOME/runtime</code> when that env is set, else <code>&lt;user home&gt;/.local/share/cursor-chibis/stage/runtime</code> (user home from <code>USERPROFILE</code>, then <code>HOME</code>).</li>
+<li>A home sits outside every git repository. <code>cursor-agent</code> takes the nearest directory with a <code>.git</code> entry as its project and then does not load <code>.cursor/mcp.json</code> from the session directory. On 22 Nov 2026, with <code>cursor-agent</code> 2026.11.22-e9042b2 and <code>composer-2.5-fast</code>, under <code>env -i</code>, 0 of 12 turns called a tool while the home sat inside a git repository. The Runtime ends that turn with <code>failed</code>, code <code>tools_not_loaded</code>, and names the repository when one sits above the turn workspace. Both defaults sit outside a repository.</li>
+<li>No path segment of a home may start with <code>chibi-</code>. The admission gate treats such a segment as a memory vault and denies the spawn. Both defaults respect this.</li>
+<li>A home must not sit below a directory that contains <code>.cursor/mcp.json</code> or <code>.cursor/cli.json</code>. <code>cursor-agent</code> picks such files up from parent directories (<a href="tools.html">Tools</a>). Both defaults respect this. This is an operating requirement, not a check in code.</li>
+</ul>
+<h2 id="install-list-remove">Install, list, remove<a class="headerlink" href="#install-list-remove" title="Permanent link">&para;</a></h2>
+<p>Install of <code>zip_path</code>:</p>
+<ol>
+<li>Read the file. Unreadable: <code>failed</code>, code <code>bad_request</code>.</li>
+<li><code>chibi_bundle::open_bundle_zip</code>. Error: <code>failed</code>, code <code>bundle_invalid</code>, message is the error text.</li>
+<li><code>payload.id</code> matches <code>^[a-z0-9][a-z0-9-]{0,63}$</code>. Else <code>bundle_invalid</code>.</li>
+<li>Close open sessions of that id.</li>
+<li>Write the files under <a href="#home-on-disk">Home on disk</a> into <code>&lt;home&gt;/chibis/.incoming-&lt;uuid&gt;/</code>, delete <code>&lt;home&gt;/chibis/&lt;id&gt;/</code> if present, rename the incoming directory to <code>&lt;home&gt;/chibis/&lt;id&gt;/</code>. <code>install.json</code> is the pretty JSON of the opened payload, <code>showcase.json</code> likewise, the PNGs are the opened bytes, <code>bundle.sha256</code> is <code>chibi_bundle::hex_sha256</code> of the zip bytes.</li>
+<li>A tool module pair <code>(entry, source)</code> is written to <code>tools/&lt;entry&gt;</code> only when <code>entry</code> matches <code>^[A-Za-z0-9_.-]+\.mjs$</code> and does not contain <code>..</code>. Others are skipped.</li>
+<li>Emit <code>installed</code> with the card.</li>
+</ol>
+<p><code>ChibiCard</code> is built from the stored payload: <code>id</code>, <code>name</code>, <code>accent</code>, <code>job</code>, <code>modes</code> from the job sheet, the two absolute PNG paths, <code>bundle_sha256</code> from the stored file (trimmed, 64 hex). <code>list</code> reads every directory under <code>&lt;home&gt;/chibis/</code> whose name does not start with <code>.</code>, sorted by id.</p>
+<h2 id="open">Open<a class="headerlink" href="#open" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Load <code>&lt;home&gt;/chibis/&lt;id&gt;/install.json</code>. Missing: <code>failed</code>, code <code>unknown_chibi</code>.</li>
+<li><code>session</code> is <code>s-</code> plus a uuid v4 simple. <code>model</code> is the request model, else env <code>CHIBI_RUNTIME_MODEL</code>, else <code>composer-2.5-fast</code>.</li>
+<li>Resolve tools (<a href="tools.html">Tools</a>) and compute <code>missing</code> (<a href="tools.html#what-a-bundle-needs-that-is-missing">What a bundle needs that is missing</a>).</li>
+<li>When at least one tool is on: register the session with the tool endpoint and write the two files in <a href="tools.html">Tools</a> into <code>&lt;home&gt;/talk/&lt;session&gt;/.cursor/</code>. The talk directory is always created.</li>
+<li>Seed the transcript from <code>history</code> (same limits as <a href="#the-turn-recipe">The turn recipe</a>).</li>
+<li>Emit <code>ready</code>.</li>
+</ol>
+<p><code>Rights</code> are copied from <code>payload.rights</code>.</p>
+<h2 id="the-turn-recipe">The turn recipe<a class="headerlink" href="#the-turn-recipe" title="Permanent link">&para;</a></h2>
+<p><code>crates/chibi_runtime/src/recipe.rs</code> builds the prompt. Blocks are joined by exactly one empty line. A block with no content is left out. "Cut at N" means: keep the first N characters (<code>chars()</code>), and append <code>…</code> when something was removed.</p>
+<ol>
+<li>Persona. When <code>payload.spoken</code> trimmed is not empty: the line <code>Companion spoken voice (obey — this is how you talk, not an ops manual):</code> followed by the spoken text cut at 6000. Otherwise: the line <code># Companion persona (control plane — obey)</code> followed by <code>payload.stage0</code> cut at 6000.</li>
+<li>Human chat, verbatim:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>## HUMAN CHAT (default — every companion)
+Default: you are texting a person. Stay in your job/character, but sound human.
+1–3 short sentences when chatting. Answer their question first, plain words.
+No markdown, no bold, no headings, no bullet lists, no tables in the bubble.
+No briefing voice: never 'Kurz:', 'Abruftext', 'im Text', 'Zusammenfassung:', internal codes, or MCP/tool jargon to the founder.
+Tools/page reads are silent homework — say what matters like you looked it up, not like you paste a report.
+One idea; one question max, only if it helps. Warm, direct, vary wording.
+Override: ONLY if this spoken/job sheet or the founder explicitly asks for a different register (e.g. formal, long briefing, bullet lists, report style) — then follow that instead. Silence is not an override.
+</code></pre></div>
+<ol>
+<li>Lane. Talk:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>## This turn
+This turn is converse — read-only. You may not write, edit, create, or run shell.
+Never invent a path. Only mention files you actually opened this turn.
+If they ask you to build code or features and your job forbids it: refuse in your own voice, in two or three short sentences. Do not interview them about the feature. Do not name another specialist unless this prompt names one.
+</code></pre></div>
+<p>Work (the block contains <code>This turn is work</code>):</p>
+<div class="highlight"><pre><span></span><code>## This turn
+This turn is work — you may edit files and run commands inside the workspace, and nowhere else.
+Do only what the founder asked in this turn. Stay inside your job.
+When you are done, say in one or two short sentences what you changed.
+</code></pre></div>
+<ol>
+<li>Job, from the job sheet: name, owns (or <code>(unspecified)</code> when empty), one line per <code>not</code> (or <code>- (nothing listed)</code>), and <code>Voice: {style joined with "; "}</code> only when style is not empty. The heading is <code>## Job (hard — stay in this lane)</code>.</li>
+<li>Rights. <code>tools on</code> only when <code>rights.mcp</code> is true and at least one tool is on. The line is <code>read on · write off · shell off · tools off</code> with each word <code>on</code> or <code>off</code>. The heading is <code>## Rights (this client enforces them)</code>.</li>
+<li>Born facts. Each line of <code>canonJsonl</code> is parsed as JSON, its <code>text</code> string is taken, cut at 300. At most the first 40 lines. Lines that do not parse are skipped. No block when there are none. The heading is <code>## What you know from birth</code>.</li>
+<li>Tools. With at least one tool on, one line <code>- {name}: {description}</code> and the sentence <code>Call a tool when the answer needs it. Say what matters from the result in your own voice. Never paste raw output.</code> With none on: <code>You have no tools in this client. If a request needs one, say so in one short line.</code> The heading is <code>## Tools</code>.</li>
+<li>Context from the client. At most the first 8 blocks. Bodies are cut so that the sum of all bodies stays at or below 6000 characters, in order; blocks after the budget is used up are dropped. Each block is <code>## {title}</code> then the body.</li>
+<li>Transcript. The last 12 lines, each cut at 600. <code>Founder: {text}</code> for the founder, <code>{name}: {text}</code> for the chibi. The heading is <code>## Conversation so far</code>.</li>
+<li>Closing line: <code>Close in your voice: short human text, question first — never a briefing.</code> when the spoken persona was used, else <code>Answer in character. Short human chat.</code></li>
+<li><code>Founder: {text}</code> with the say text trimmed. Text longer than 4000 characters (<code>text.chars()</code>, not the trimmed length) is rejected before this (<code>failed</code>, code <code>bad_request</code>), as is text empty after trim.</li>
+</ol>
+<p>Size rule: when the assembled prompt is longer than 28000 characters, the oldest transcript line is dropped and the prompt is rebuilt, until it fits or the transcript is empty; when it still does not fit, born facts are dropped from the end one at a time.</p>
+<p>The recipe does not include summoning other specialists, memory recall, run slips, inbox, or fit offers. A client that has those passes them as <code>context</code>.</p>
+<p>After <code>done</code> only, the Runtime appends the founder line and the final text to the session transcript. Nothing is appended after <code>refused</code>, <code>failed</code>, or <code>stopped</code>. The Runtime keeps no vector store and no second memory database. The chibi's memory inside the Runtime is the born facts. A client with a recall vault passes hits as <code>context</code>. The lane classifier reads the two local collections <code>soft-personal-yes</code> and <code>soft-personal-no</code> and stores nothing.</p>
+<h2 id="running-a-turn">Running a turn<a class="headerlink" href="#running-a-turn" title="Permanent link">&para;</a></h2>
+<p>In the event loop, in this order:</p>
+<ol>
+<li>Unknown session: <code>failed</code>, code <code>unknown_session</code>.</li>
+<li>A turn is already running on the session: <code>refused</code>, code <code>busy</code>.</li>
+<li>Text empty after trim, or longer than 4000 characters: <code>failed</code>, code <code>bad_request</code>.</li>
+<li>No harness available: <code>failed</code>, code <code>harness_missing</code>.</li>
+<li><code>auto</code> is false, intent work, and <code>rights.write</code> is false: <code>refused</code>, code <code>needs_write_right</code>. The message follows the fixture: <code>{name} was sealed without the right to write.</code></li>
+<li><code>auto</code> is false, intent work, and the session has no workspace: <code>refused</code>, code <code>needs_workspace</code>.</li>
+<li><code>auto</code> is false, intent work, and the client did not declare <code>confirm</code>: <code>refused</code>, code <code>client_cannot_confirm</code>.</li>
+<li>Mark the session busy with this turn and spawn the turn task.</li>
+</ol>
+<p>When <code>auto</code> is true, steps 5–7 are skipped. Inside the turn task, before anything else, the Runtime picks the lane:</p>
+<ol>
+<li>A greeting (<code>hallo</code>, <code>hsllo</code>, <code>jo!</code>, and the same short typos Companion treats as thin chat) is talk, reason <code>greeting</code>. The classifier is not called, so <code>classify_ms</code> is omitted.</li>
+<li>Otherwise both collections are queried, and <code>classify_ms</code> is the wall time of that pair. Soft wins when the yes scores lead the top five, clear 0.58, have at least three votes and more votes than no, and beat no by 0.06. Soft is talk. Otherwise the candidate is work. Both carry reason <code>classified</code>.</li>
+<li>The vault is off (<code>CHIBI_STAGE_VAULT=0</code>), the <code>vecs</code> binary is missing, Qdrant is not on this machine, or a query cannot be read: talk, reason <code>vecs_down</code>. <code>classify_ms</code> is still set.</li>
+<li>A work candidate is clamped to talk when the chibi has no write right (<code>no_write_right</code>), the session has no workspace (<code>no_workspace</code>), or the client did not declare <code>confirm</code> (<code>client_cannot_confirm</code>). The classify time stays.</li>
+<li>Cancel during the pick: <code>stopped</code>, and no <code>lane</code> event.</li>
+<li>Emit <code>lane</code> once, then continue with the picked intent.</li>
+</ol>
+<p>In the turn task, after the pick when there was one:</p>
+<ol>
+<li>Intent work: call <code>client.confirm</code> with <code>what: "work"</code>, the founder's folder, the text cut at 200, and no <code>tool</code>, via <code>spawn_blocking</code>, limit 300 s. False or timeout: <code>refused</code>, code <code>not_confirmed</code>.</li>
+<li>Build the prompt (<a href="#the-turn-recipe">The turn recipe</a>). Tools that are on are listed for talk and for work. When work runs from the desk, the lane names the founder's folder as the place for files and commands.</li>
+<li>Admit the prompt against the turn workspace, and also against the founder's folder when that folder is not the workspace. Deny: <code>refused</code>, code <code>admission</code>, message is the admission error text.</li>
+<li>Run the harness (<a href="harness.html">The harness</a>). Each delta becomes a <code>text</code> event. The clock for <code>reply_ms</code> is this call only, not the work confirm, not the classifier, and not a tool question. A tool question adds its wait to the harness deadline.</li>
+<li>Success: append to the transcript, clear the busy mark, emit <code>done</code> with <code>reply_ms</code>. Cancelled: <code>stopped</code>. Timeout: <code>failed</code>, code <code>harness_timeout</code>. Harness failure: <code>failed</code>, code <code>harness_failed</code> or <code>harness_missing</code>. A tool server the harness did not load: <code>failed</code>, code <code>tools_not_loaded</code>, and the child is killed as soon as the stream says so. The busy mark is cleared before the terminal event, so a client that sends the next line from <code>on_event</code> is not told the turn is still running.</li>
+</ol>
+<p>Timeouts: 120 s for talk, 900 s for work. The tool timeout is 30 s.</p>
+<p>Both lanes call the same tools. A work turn with no tool on runs in the founder's folder. A work turn with a tool on runs in the desk and receives the folder with <code>--add-dir</code>. The Runtime never writes a <code>.cursor</code> directory into a client's workspace.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,692 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The contract and the client path for running a finished chibi.">
+      
+      
+      
+      
+        <link rel="prev" href="runtime.html">
+      
+      
+        <link rel="next" href="harness.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Tools - Chibi SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Chibi SDK" class="md-header__button md-logo" aria-label="Chibi SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Chibi SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Chibi SDK" class="md-nav__button md-logo" aria-label="Chibi SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Chibi SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contract
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contract
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="messages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="runtime.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="tools.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tools_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-bundle-needs-that-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a bundle needs that is missing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="harness.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adopt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tools_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-bundle-needs-that-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a bundle needs that is missing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h1>
+<h2 id="tools_1">Tools<a class="headerlink" href="#tools_1" title="Permanent link">&para;</a></h2>
+<p>The tool sheet is <code>toolsJson</code>: <code>{version, chibiId, tools: [{name, description, inputSchema, impl}]}</code>. <code>impl.kind</code> is <code>stub</code> (with <code>body</code>), <code>module</code> (with <code>entry</code>), <code>webmcp</code> (with <code>tool</code> and <code>readOnly</code>), or anything else. <code>impl.effect</code> is optional. Only <code>act</code> asks. A missing effect and <code>read</code> run without a question, as in 1.0. Any other value counts as <code>act</code>. <code>ToolInfo.effect</code> is set only when the sheet carries one, and it keeps the sheet's text. A stub and a client tool never ask.</p>
+<p>Resolution at <code>open</code>, per bundle tool, first matching rule wins:</p>
+<ul>
+<li><code>rights.mcp</code> is false: off, reason <code>no_mcp_right</code>.</li>
+<li>kind <code>stub</code>: on. An empty body becomes <code>(stub) {namespaced name}</code>.</li>
+<li>kind <code>module</code> and the client did not declare <code>bundle_code</code>: off, reason <code>client_forbids_bundle_code</code>.</li>
+<li>kind <code>module</code> and no Node binary was found: off, reason <code>node_missing</code>.</li>
+<li>kind <code>module</code> and the module file is missing: off, reason <code>module_missing</code>.</li>
+<li>kind <code>module</code>: on. When the module asks and the client did not declare <code>confirm</code>: off, reason <code>client_cannot_confirm</code>.</li>
+<li>kind <code>webmcp</code>: off, reason <code>needs_gateway</code>.</li>
+<li>anything else: off, reason <code>unknown_kind</code>, kind reported as <code>other</code>.</li>
+</ul>
+<p>Client tools passed at <code>open</code> (only with capability <code>client_tools</code>): each is on, kind <code>client</code>. A client tool with the same plain name as a bundle tool replaces the bundle tool.</p>
+<p>The prompt and <code>tools/list</code> use the plain tool name. <code>tools/call</code> accepts that name and <code>{chibiId}__{toolName}</code>. <code>ToolInfo.name</code> and the <code>tool</code> event keep <code>{chibiId}__{toolName}</code>. <code>ToolCall.name</code> handed to the client is the plain tool name.</p>
+<p>The tool endpoint is one loopback HTTP server per Runtime, bound to <code>127.0.0.1:0</code>. Route <code>POST /mcp/{token}</code>. Unknown token: HTTP 404. <code>GET</code> and <code>DELETE</code>: HTTP 405. A body that is not one JSON object: HTTP 400. A message without <code>id</code>: HTTP 202 and an empty body.</p>
+<ul>
+<li><code>initialize</code> answers <code>protocolVersion</code> <code>2025-11-25</code>, <code>2025-06-18</code>, or <code>2025-03-26</code> when the client asked for one of those, else <code>2025-06-18</code>. <code>serverInfo.name</code> is <code>chibi-runtime</code>.</li>
+<li><code>tools/list</code> lists only tools that are on, under their plain names.</li>
+<li><code>tools/call</code> when no turn is running, or the name is unknown or off: <code>isError</code> true, text <code>no such tool: {name}</code>, and no tool event. When a turn is running and the name matches nothing that is on, the text is <code>no such tool: {name}. Tools: {plain names that are on}</code>. A module that asks waits for one <code>confirm</code> per session (<code>what: "tool"</code>, <code>tool</code> the plain name, <code>summary</code> the arguments cut at 200, <code>workspace</code> empty in talk and the founder's folder in work). A second call on that session waits behind it. No, or the 25 s limit: <code>isError</code> true, text <code>the founder did not allow this tool</code>, and no tool event. The wait is added to the session pause and does not count in <code>reply_ms</code>. Otherwise the Runtime emits <code>tool</code> started, dispatches, cuts each text item at 20000 characters (appending <code>…</code>), and emits <code>tool</code> finished with <code>ok</code> equal to the result not being an error.</li>
+<li>A client tool is dispatched only when <code>client_tools</code> was declared. The call id is <code>c-</code> plus a counter. The 60 s limit produces the error <code>the client did not answer the tool call</code>.</li>
+</ul>
+<p>A module tool runs as Node: <code>node &lt;home&gt;/run/tool-runner.mjs &lt;module&gt;</code>, working directory the chibi's <code>tools</code> directory, stdin <code>{"args","ctx"}</code> with <code>chibiId</code>, <code>toolName</code>, and <code>namespacedName</code>. The environment is the scrubbed agent environment with <code>CURSOR_API_KEY</code> removed as well. The limit is 30 s, then the error is <code>tool {name} timed out after 30s</code>. Stdout is read up to 1 MiB. The result is the JSON after the last line that starts with <code>__CHIBI_TOOL_RESULT__</code>. None found: <code>tool {name} gave no result</code>. An <code>{error}</code> becomes <code>tool {name} failed: {error}</code>.</p>
+<p><code>{value}</code> is coerced the way Companion's <code>asCallResult</code> does it: a string becomes one text item; an object with a <code>content</code> array maps each item (<code>type == "text"</code> keeps its text, any other item becomes its JSON) and <code>isError</code> is true only when <code>isError === true</code>; <code>content</code> that is not an array becomes the JSON of <code>content</code>; anything else becomes the JSON of the value.</p>
+<p>Node is found in this order: <code>CHIBI_NODE_BIN</code> when it is an absolute path that exists; <code>node</code> or <code>node.exe</code> beside the canonicalized <code>cursor-agent</code>; <code>node</code> on <code>PATH</code>.</p>
+<p><code>scrub_env</code> drops variables whose names contain <code>KEY</code>, <code>SECRET</code>, <code>TOKEN</code>, or <code>PASSWORD</code>, and keeps <code>CURSOR_API_KEY</code> when it is at least 20 characters. The Node runner then drops <code>CURSOR_API_KEY</code> too. The agent itself keeps that key.</p>
+<p>Bundle tools are code the bundle author wrote, running with the user's account and network. Installing a bundle is the consent. Version 1 adds a scrubbed environment, a time limit, and the <code>bundle_code</code> switch. There is no sandbox.</p>
+<p>When at least one tool is on, the talk directory gets:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"&lt;chibiId&gt;"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://127.0.0.1:&lt;port&gt;/mcp/&lt;token&gt;"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>and</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Mcp(&lt;chibiId&gt;:*)"</span><span class="p">],</span><span class="w"> </span><span class="nt">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Mcp(&lt;name&gt;:*)"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><code>deny</code> has one entry per key of <code>mcpServers</code> in <code>~/.cursor/mcp.json</code> other than this chibi's id (an empty list when that file is missing or unreadable). The Runtime reads that file and never writes under <code>~/.cursor/</code>.</p>
+<p><code>cursor-agent</code> reads <code>.cursor/cli.json</code> once, at launch, walking from the git root of its current directory down to that directory, before <code>--workspace</code> applies. It does not read <code>cli.json</code> from <code>--workspace</code>. <code>--approve-mcps</code> approves the server only; each tool call is then checked against <code>permissions.allow</code>, and in <code>--mode ask</code> a call that is not on that list is declined. A project <code>cli.json</code> deep-merges objects and replaces arrays, so <code>permissions.allow</code> replaces the user's allow list. The Runtime therefore starts <code>cursor-agent</code> with its working directory set to the turn workspace. The talk directory's allow list is <code>Mcp(&lt;chibiId&gt;:*)</code>. The desk's allow list is <code>Mcp(&lt;chibiId&gt;:*)</code> and <code>Shell(**)</code>. Measured with <code>cursor-agent</code> 2026.11.19-f005e9d: an allow list of only <code>Mcp(&lt;chibiId&gt;:*)</code> rejects shell commands in agent mode, and adding <code>Shell(**)</code> lets them through. A server name with a hyphen is accepted: one talk turn with id <code>lulu-west</code> called its tool. The same run calls a tool and writes a file in a directory passed with <code>--add-dir</code>. An MCP call that does not return within 60 s is cancelled by the agent.</p>
+<h2 id="what-a-bundle-needs-that-is-missing">What a bundle needs that is missing<a class="headerlink" href="#what-a-bundle-needs-that-is-missing" title="Permanent link">&para;</a></h2>
+<p>Computed at <code>open</code>, in this order. <code>missing</code> never blocks <code>open</code>.</p>
+<ul>
+<li>No harness: <code>{need: harness, reason: harness_missing, message: "cursor-agent was not found on this machine."}</code>.</li>
+<li>At least one bundle tool is off for a reason other than <code>no_mcp_right</code>: <code>{need: tools, reason: &lt;reason of the first such tool&gt;, message: "{n} of {m} tools {is|are} off: {plain names}"}</code>.</li>
+<li>The bundle carries a gateway page: <code>{need: gateway, reason: not_in_sdk_1, message: "This chibi brings a gateway page. SDK 1 does not run gateway pages; a client may host them and pass their tools at open."}</code>.</li>
+<li><code>rights.write</code> is true and the client did not declare <code>confirm</code>: <code>{need: work, reason: client_cannot_confirm, message: "{name} may write, but this client cannot ask for confirmation. Work turns are refused."}</code>.</li>
+</ul>
+<p>Without a harness every <code>say</code> fails with <code>harness_missing</code>. A tool that is off is neither listed to the harness nor named in the prompt. Without <code>confirm</code> every work turn is refused with <code>client_cannot_confirm</code>, and every module that asks is off for the same reason. A module without <code>effect</code>, and one with <code>read</code>, stays on.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
